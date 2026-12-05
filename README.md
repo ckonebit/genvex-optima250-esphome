@@ -15,8 +15,8 @@ controller firmware 1.7, panel firmware 3.7). See [Compatibility](#compatibility
 ## Why the panel and not the main board?
 
 Existing guides connect a MAX485 to the Modbus pads on the main board. On the ES 960C those pads are
-**not populated**, you would have to solder a driver chip. The Genvex manual *“Modbus Communication
-Optima 250, Design Panel SW 3.1”* (20.11.2014, p. 3–5) shows that Modbus lives in the **wall panel**:
+**not populated**, you would have to solder a driver chip. The Genvex manual [*“Modbus Communication
+Optima 250, Design Panel SW 3.1”*](https://github.com/heinekmadsen/esphome_components/blob/1.0.4-stable/components/genvexv2/Betjeningsvejledning_Modbus_Communication_OPT250_V3.1_20.11.14_EN.pdf) (20.11.2014, p. 3–5) shows that Modbus lives in the **wall panel**:
 the panel has an RS485 driver (TI SN65HVD3082E) on terminals `C1` (Gnd), `C2` (−B), `C3` (+A), with a
 150 Ω termination available by bridging `C3`–`C4`. It only has to be switched on in the service menu.
 
@@ -145,6 +145,15 @@ The number entities write to the unit. Change service settings only if you know 
 The ventilation unit runs on mains voltage. Switch it off before opening anything. Work on your own
 risk; this is a private project, not affiliated with Genvex, Alpha Innotec, Nibe or M5Stack. Tested on
 one installation only, please report what works on yours.
+
+## Manuals
+
+- **Genvex: Modbus Communication Optima 250, Design Panel SW 3.1** (20.11.2014, English): wiring of
+  the panel's RS485 terminals, service menu items 30/31, complete register map.
+  [PDF in the upstream repo](https://github.com/heinekmadsen/esphome_components/blob/1.0.4-stable/components/genvexv2/Betjeningsvejledning_Modbus_Communication_OPT250_V3.1_20.11.14_EN.pdf)
+- **Genvex: Optima 250 DESIGN user manual** (panel operation, service menu):
+  [third-party mirror on manuals.online](https://manuals.online/genvex/control-panel/optima-250-design/user-manual/1bm70). Ask your dealer or the manufacturer for the
+  original; Alpha Innotec ships the same panel with its LG units.
 
 ## Credits
 

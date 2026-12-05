@@ -33,6 +33,8 @@ für die ungenutzte Ader. Ein neues Kabel braucht es nicht, wenn im Panel-Kabel 
 
 **Entitäten:** vollständige Liste mit IDs und Bedeutung in [docs/entities.md](docs/entities.md) (Englisch).
 
+**Handbuch:** Genvex [„Modbus Communication Optima 250, Design Panel SW 3.1“](https://github.com/heinekmadsen/esphome_components/blob/1.0.4-stable/components/genvexv2/Betjeningsvejledning_Modbus_Communication_OPT250_V3.1_20.11.14_EN.pdf) (Englisch, PDF), mit Klemmenbelegung des Panels, Menü 30/31 und allen Registern.
+
 **Stolperstein:** Der Aufkleber der RS485 Base („RX:22 TX:19“) stimmt, die M5Stack-Doku nicht.
 Richtig ist **TX = G19, RX = G22**.
 

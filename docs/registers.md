@@ -1,6 +1,6 @@
 # Registers read in addition to the upstream package
 
-Source: Genvex “Modbus Communication Optima 250, Design Panel SW 3.1” (20.11.2014), p. 6–7.
+Source: Genvex [“Modbus Communication Optima 250, Design Panel SW 3.1”](https://github.com/heinekmadsen/esphome_components/blob/1.0.4-stable/components/genvexv2/Betjeningsvejledning_Modbus_Communication_OPT250_V3.1_20.11.14_EN.pdf) (20.11.2014), p. 6–7.
 Holding registers (4x, function 03) correspond to the panel's service menu items; the raw value is
 converted as `(raw + offset) × resolution`. All are **read only** in this configuration.
 
