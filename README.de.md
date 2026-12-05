@@ -10,6 +10,11 @@ Im Panel-Kabel liegen vier ungenutzte Adern. Drei davon führen den Bus zum Lüf
 
 ![Schaltbild](docs/wiring.svg)
 
+**Einkaufsliste (≈ 20–35 €):** M5Stack **ATOM Lite** (SKU C008, 8–10 €), M5Stack **Atomic RS485 Base**
+(SKU A131, 8–12 €), USB-Netzteil 5 V (am sichersten USB-A, 5–10 €), Kabel USB-A auf USB-C (3–5 €).
+Werkzeug: kleiner Schlitzschraubendreher, Multimeter (Durchgang prüfen), Schrumpfschlauch oder Klemme
+für die ungenutzte Ader. Ein neues Kabel braucht es nicht, wenn im Panel-Kabel freie Adern liegen.
+
 **Kurz:**
 
 1. ATOM mit `esphome/genvex-optima250.yaml` flashen (`secrets.yaml` aus der Vorlage anlegen).

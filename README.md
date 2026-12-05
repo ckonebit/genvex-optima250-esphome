@@ -43,13 +43,22 @@ Added by this configuration:
 - **status LED** on the ATOM: colour = Modbus state, blinking = no WiFi (switchable in HA)
 - 5 s polling, so a level change from HA or the panel shows up within ~7 s
 
-## Parts
+## Shopping list
 
-| Part | Notes |
-|---|---|
-| M5Stack ATOM Lite (SKU C008) | ESP32, USB-C, RGB LED |
-| M5Stack Atomic RS485 Base (SKU A131) | SP3485, automatic direction control, screw terminals `B A DC24V G`, no termination |
-| USB-C power supply + cable | some USB-C chargers do not power simple devices; a USB-A charger with A-to-C cable is safest |
+| # | Part | Approx. price | Notes |
+|---|---|---|---|
+| 1 | **M5Stack ATOM Lite** (SKU **C008**) | 8–10 € | ESP32 with USB-C and RGB LED |
+| 2 | **M5Stack Atomic RS485 Base** (SKU **A131**) | 8–12 € | SP3485, automatic direction control, screw terminals `B A DC24V G`, no termination. The ATOM plugs on top |
+| 3 | USB power supply (5 V, ≥ 1 A) | 5–10 € | some USB-C (PD) chargers do not power simple devices; a **USB-A charger** is safest |
+| 4 | USB-A to USB-C cable, long enough to reach a socket | 3–5 € | must be a data/power cable, not a broken one (ours was) |
+| | **Total** | **≈ 20–35 €** | |
+
+Both M5Stack parts are available from the M5Stack shop and the usual maker shops/marketplaces;
+search for the SKU. No cable is needed if your panel cable has spare cores (see installation step 2).
+
+Tools and small parts: small flat screwdriver, multimeter for the continuity check, something to
+insulate the unused core (heat shrink, insulating tape or a lever terminal), optionally a cable tie
+or double-sided tape to fix the ATOM inside or next to the unit.
 
 ## Installation
 
