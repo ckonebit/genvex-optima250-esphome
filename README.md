@@ -38,6 +38,8 @@ Added by this configuration:
 - **read-only diagnostics** for service menu settings the package does not read: filter change
   interval, frost protection, control mode, humidity control, preheat/reheat, T2 adjustment, firmware
   versions, fan RPM (see [docs/registers.md](docs/registers.md))
+
+Full list with entity IDs and what each one means: **[docs/entities.md](docs/entities.md)**.
 - **status LED** on the ATOM: colour = Modbus state, blinking = no WiFi (switchable in HA)
 - 5 s polling, so a level change from HA or the panel shows up within ~7 s
 

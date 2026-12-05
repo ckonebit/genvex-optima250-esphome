@@ -31,6 +31,8 @@ für die ungenutzte Ader. Ein neues Kabel braucht es nicht, wenn im Panel-Kabel 
 4. Panel-Service-Menü: **Punkt 30 = 2** (Modbus 19200 Baud), **Punkt 31 = 1** (Adresse).
 5. ATOM per eigenem USB-Netzteil versorgen, in HA hinzufügen. LED grün = Modbus läuft.
 
+**Entitäten:** vollständige Liste mit IDs und Bedeutung in [docs/entities.md](docs/entities.md) (Englisch).
+
 **Stolperstein:** Der Aufkleber der RS485 Base („RX:22 TX:19“) stimmt, die M5Stack-Doku nicht.
 Richtig ist **TX = G19, RX = G22**.
 
