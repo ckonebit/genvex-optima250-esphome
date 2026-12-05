@@ -1,0 +1,122 @@
+# Genvex Optima 250 ventilation in Home Assistant via the wall panel (ESPHome, no soldering)
+
+Connect a heat recovery ventilation unit with **Genvex Optima 250** controls to Home Assistant over
+Modbus RTU, using the RS485 port that is **already built into the Optima Design wall panel**. An
+ESP32 (M5Stack ATOM Lite + Atomic RS485 Base, about 20 €) sits next to the unit and talks to the panel
+over spare cores of the existing panel cable. No soldering, no new cable.
+
+🇩🇪 Kurzfassung auf Deutsch: [README.de.md](README.de.md)
+
+Tested on an **Alpha Innotec LG 317 TB** (main board Genvex ES 960C, panel Optima Design ES 950,
+controller firmware 1.7, panel firmware 3.7). The same Genvex controls are sold under several brands
+(Genvex, Nibe ERS, Alpha Innotec LG); check that your wall panel looks like the one below and has the
+terminals `C1`–`C4`.
+
+![Wiring](docs/wiring.svg)
+
+## Why the panel and not the main board?
+
+Existing guides connect a MAX485 to the Modbus pads on the main board. On the ES 960C those pads are
+**not populated**, you would have to solder a driver chip. The Genvex manual *“Modbus Communication
+Optima 250, Design Panel SW 3.1”* (20.11.2014, p. 3–5) shows that Modbus lives in the **wall panel**:
+the panel has an RS485 driver (TI SN65HVD3082E) on terminals `C1` (Gnd), `C2` (−B), `C3` (+A), with a
+150 Ω termination available by bridging `C3`–`C4`. It only has to be switched on in the service menu.
+
+The panel is wired to the unit with an 8-core cable, of which only four cores (21–24) are used. The
+other four are spare at both ends in our installation, so three of them carry the bus back to the
+unit, where the ESP sits.
+
+## What you get in Home Assistant
+
+From the upstream package [`heinekmadsen/esphome_components`](https://github.com/heinekmadsen/esphome_components)
+(`genvexv2/optima250.yaml`):
+
+- temperatures T1 supply, T3 outdoor (before heat exchanger), T4 exhaust, T7 extract, T2 panel
+- humidity, supply/extract fan %, bypass %, alarm, heat recovery efficiency
+- fan level select (Off, 1–4), timer, climate entity, level speeds and bypass settings as numbers
+
+Added by this configuration:
+
+- **read-only diagnostics** for service menu settings the package does not read: filter change
+  interval, frost protection, control mode, humidity control, preheat/reheat, T2 adjustment, firmware
+  versions, fan RPM (see [docs/registers.md](docs/registers.md))
+- **status LED** on the ATOM: colour = Modbus state, blinking = no WiFi (switchable in HA)
+- 5 s polling, so a level change from HA or the panel shows up within ~7 s
+
+## Parts
+
+| Part | Notes |
+|---|---|
+| M5Stack ATOM Lite (SKU C008) | ESP32, USB-C, RGB LED |
+| M5Stack Atomic RS485 Base (SKU A131) | SP3485, automatic direction control, screw terminals `B A DC24V G`, no termination |
+| USB-C power supply + cable | some USB-C chargers do not power simple devices; a USB-A charger with A-to-C cable is safest |
+
+## Installation
+
+1. **Flash the ATOM** on your computer with ESPHome:
+   ```sh
+   cd esphome
+   cp secrets.yaml.example secrets.yaml   # fill in WiFi, API key, passwords
+   esphome run genvex-optima250.yaml
+   ```
+   Later updates go over WiFi.
+2. **Switch off the ventilation unit** (mains!). Check continuity of the spare cores between panel and
+   unit. In our cable they followed DIN 47100: white/pink/grey/brown used (21–24), **green, yellow,
+   blue, red spare**. Your colours may differ; what matters is that each core lands on the same
+   function at both ends.
+3. **Wall panel:** pull the panel off its wall base and connect `C1` ← blue, `C2` ← yellow,
+   `C3` ← green. Leave `C4` empty.
+4. **At the unit:** connect to the RS485 base: **B** ← yellow, **A** ← green, **G** ← blue.
+   **Leave `DC 24V` unconnected.** Insulate the red spare core.
+5. **Power the unit on**, then in the panel's service menu set **item 30 = 2** (Modbus on, 19200 baud,
+   USB of the panel off) and **item 31 = 1** (address). Format 8E1 is fixed.
+6. **Power the ATOM** from its own USB supply. Do not use a socket that is switched together with the
+   ventilation unit (e.g. by a fireplace pressure switch), otherwise you lose monitoring exactly when
+   it matters.
+7. Home Assistant discovers the ESPHome device; add it with the API encryption key.
+
+The LED turns green within a few seconds once the unit answers.
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| LED off | no power: try another USB cable or charger |
+| LED red, log shows `Stop waiting for response` | in this order: TX/RX swapped (substitutions `tx_pin`/`rx_pin`), A/B swapped, panel items 30/31 not set, then bridge `C3`–`C4` |
+| LED blinks | no WiFi (Modbus still works) |
+
+Pin gotcha: the sticker on the Atomic RS485 Base says **`RX:22 TX:19`**, the M5Stack documentation
+says TX = G22, RX = G19. With our unit only **TX = G19, RX = G22** worked (default in this config).
+
+A cable mistake we made: the base's terminals read `B A DC24V G` from the left. Putting −B on
+`DC 24V` by accident did no harm, but of course no communication.
+
+## Notes on the upstream entities
+
+Some names in the upstream package do not match the Genvex manual:
+
+| Entity (upstream name) | Actually (service menu) |
+|---|---|
+| Genvex Bypass Open Max Temp | item 21 “Bypass max” (1.0–10.0) |
+| Genvex Bypass Close on Low Inlet Temp (Diff From Target Temp) | item 29 “End bypass at low fresh air (T3) below … °C” |
+| Genvex On/Off Possible On K1 | item 28 “Stop unit” |
+| Genvex humidity fan control | raw value: 100 = 0 %, 97 = −3 % (0 = −100 %, 200 = +100 %) |
+
+The number entities write to the unit. Change service settings only if you know what they do.
+
+## Safety and disclaimer
+
+The ventilation unit runs on mains voltage. Switch it off before opening anything. Work on your own
+risk; this is a private project, not affiliated with Genvex, Alpha Innotec, Nibe or M5Stack. Tested on
+one installation only, please report what works on yours.
+
+## Credits
+
+- [heinekmadsen/esphome_components](https://github.com/heinekmadsen/esphome_components): the
+  `genvexv2` component and package this builds on
+- [HA community thread: Genvex / Nibe / Alpha Innotec via Modbus](https://community.home-assistant.io/t/ventilation-system-genvex-nibe-alpha-innotec-via-modbus/422566)
+- [ESPHome devices: Genvex / Nibe / Alpha Innotec](https://devices.esphome.io/devices/Genvex-Nibe-AlphaInnotec-heat-recovery-ventilation)
+
+## License
+
+MIT, see [LICENSE](LICENSE). The upstream package is referenced, not included.
