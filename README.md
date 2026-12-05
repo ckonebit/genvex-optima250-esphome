@@ -8,9 +8,7 @@ over spare cores of the existing panel cable. No soldering, no new cable.
 🇩🇪 Kurzfassung auf Deutsch: [README.de.md](README.de.md)
 
 Tested on an **Alpha Innotec LG 317 TB** (main board Genvex ES 960C, panel Optima Design ES 950,
-controller firmware 1.7, panel firmware 3.7). The same Genvex controls are sold under several brands
-(Genvex, Nibe ERS, Alpha Innotec LG); check that your wall panel looks like the one below and has the
-terminals `C1`–`C4`.
+controller firmware 1.7, panel firmware 3.7). See [Compatibility](#compatibility) for other brands.
 
 ![Wiring](docs/wiring.svg)
 
@@ -42,6 +40,33 @@ Added by this configuration:
   versions, fan RPM (see [docs/registers.md](docs/registers.md))
 - **status LED** on the ATOM: colour = Modbus state, blinking = no WiFi (switchable in HA)
 - 5 s polling, so a level change from HA or the panel shows up within ~7 s
+
+## Compatibility
+
+The controls come from **Genvex** (Denmark). Genvex builds ventilation units under its own name and
+supplies other brands, so the same electronics show up under different labels. What matters is the
+**controller and wall panel**, not the brand on the unit:
+
+| Brand | Models | Status |
+|---|---|---|
+| **Alpha Innotec** | LG 317 TB | ✅ tested (this guide) |
+| Alpha Innotec | other LG units with the Optima Design panel | likely, untested |
+| **Genvex** | units with Optima 250 controls | likely (the upstream package is written for these), untested with the panel method |
+| **Nibe** | units with Genvex Optima 250 controls | reported in the community, untested |
+
+**How to tell if yours fits** (all four should be true):
+
+1. The wall panel says **Optima Design** (type label ES 950 on the back).
+2. The panel's terminal block has **`C1`–`C4`** next to `21`–`24`.
+3. The panel's service menu has **items 30 and 31** (Modbus mode and address).
+4. The main board in the unit is a Genvex **ES 960** (sticker on the board).
+
+**Not covered:** other Genvex controllers (e.g. newer Optima generations) have different register maps
+or a different Modbus port, and the upstream package has no files for them. Units from other
+manufacturers (Dantherm, Nilan, Zehnder, …) use their own controls.
+
+If you get it working on another model, please open an issue with brand, model and firmware versions
+so the table can grow.
 
 ## Shopping list
 

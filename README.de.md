@@ -10,6 +10,14 @@ Im Panel-Kabel liegen vier ungenutzte Adern. Drei davon führen den Bus zum Lüf
 
 ![Schaltbild](docs/wiring.svg)
 
+**Welche Anlagen?** Die Steuerung stammt von **Genvex** (Dänemark), die Geräte gibt es auch unter
+anderen Marken. Entscheidend ist nicht die Marke, sondern Steuerung und Panel: Wandpanel **Optima Design**
+(ES 950) mit Klemmen **`C1`–`C4`**, Service-Menü mit **Punkt 30 und 31**, Hauptplatine **ES 960**.
+Getestet: **Alpha Innotec LG 317 TB**. Wahrscheinlich, aber ungetestet: andere Alpha-Innotec-LG-Geräte
+mit diesem Panel, Genvex-Geräte mit Optima 250, Nibe-Geräte mit Genvex-Steuerung. Andere
+Optima-Generationen und andere Hersteller (Dantherm, Nilan, Zehnder …) passen nicht. Tabelle im
+[README.md](README.md#compatibility).
+
 **Einkaufsliste (≈ 20–35 €):** M5Stack **ATOM Lite** (SKU C008, 8–10 €), M5Stack **Atomic RS485 Base**
 (SKU A131, 8–12 €), USB-Netzteil 5 V (am sichersten USB-A, 5–10 €), Kabel USB-A auf USB-C (3–5 €).
 Werkzeug: kleiner Schlitzschraubendreher, Multimeter (Durchgang prüfen), Schrumpfschlauch oder Klemme
